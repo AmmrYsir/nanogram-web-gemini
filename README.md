@@ -1,75 +1,71 @@
-# React + TypeScript + Vite
+# 🧩 NanoLogic - Web Nonogram Logic Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, highly polished, and feature-rich Nonogram (Nanogram) logic game built with **React, TypeScript, Vite, and Bun**. 
 
-Currently, two official plugins are available:
+This project was created entirely by **Gemini 3.5 Flash**, an advanced AI coding assistant.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **🧠 Guaranteed Solvable Procedural Levels**: Includes a custom **Dynamic Programming (DP) Nonogram Solver** that verifies the mathematical solvability of every generated puzzle. Puzzles are guaranteed to be uniquely solvable by pure logic alone (no guessing required!).
+- **🎨 Generative Level Styles**:
+  - **Symmetric**: Creates pixel-art silhouettes like shields, faces, or characters.
+  - **Organic Blobs**: Employs Cellular Automata (cave-smoothing) to generate connected blobs.
+  - **Geometric**: Creates frame borders, checkerboards, or stripes.
+  - **Pure Random**: Standard randomly distributed cells.
+- **📚 Handcrafted Level Campaign**: Features a library of 10 beautiful, custom-designed levels (like a Space Invader, Mushroom, Heart, Sword) that reveal fully colored pixel art when completed.
+- **✏️ Interactive Pixel Art Creator**:
+  - Paint on a blank 5x5, 10x10, or 15x15 canvas.
+  - Check logical solvability in real-time.
+  - Get a compressed Base64 level code and shareable URL. Opening the URL instantly loads and plays the custom level!
+- **🎛️ Premium UX & Controls**:
+  - **Straight-Line Drag Paint**: Dragging locks to a horizontal/vertical axis to prevent diagonal jitters.
+  - **Row/Column Guides**: Highlights the hovered tracks and associated clue labels.
+  - **Auto-Cross Completed Lines**: Automatically fills in crossed/empty indicators when clues are completed.
+  - **Manual Clue Crossing**: Click numbers in clue bars to cross them off.
+  - **Undo/Redo & Hints**: Full action stacks and smart hint revealers.
+- **🎨 Glassmorphic Aesthetic & Curated Themes**:
+  - **Midnight Neon (Default Dark)**: Glowing purples/neon cells.
+  - **Cyberpunk**: Glowing green matrix grids with hot pink details.
+  - **Forest Hearth**: Deep moss green and warm woods.
+  - **Sunset Glow**: Warm twilight magenta and glowing gold.
+  - **Slate Light**: High-contrast slate grey newspaper layout.
+- **🔊 Web Audio API Retro Synth**: Plays synthesized sound effects (plop fills, click crosses, completion chimes, victory fanfare) dynamically in the browser without any asset dependencies.
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+You will need **[Bun](https://bun.sh/)** installed on your system.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Running the App
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Install dependencies**:
+   ```bash
+   bun install
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Run the development server**:
+   ```bash
+   bun run dev
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Open your browser** to the port printed in the console (usually `http://localhost:5173`).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🛠️ Build & Verification
+
+- **Build for production**:
+  ```bash
+  bun run build
+  ```
+- **Lint check**:
+  ```bash
+  bun run lint
+  ```
+
+All files are verified to build and lint with **zero compilation warnings or errors**!
